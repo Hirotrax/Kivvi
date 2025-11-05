@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Charger",
+    "description": "Fast charging pad for all phones",
+    "price": 25.99,
+    "image": "https://via.placeholder.com/400"
+  },
+  {
+    "id": 2,
+    "title": "LED Watch",
+    "description": "Trendy digital watch with LED display",
+    "price": 15.99,
+    "image": "https://via.placeholder.com/400"
+  }
+]

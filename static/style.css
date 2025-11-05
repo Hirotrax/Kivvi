@@ -1,0 +1,21 @@
+body { font-family:'Inter',Arial,sans-serif; margin:0; background:#f0f4f8; color:#111 }
+.navbar { display:flex; padding:14px 24px; background:linear-gradient(90deg,#ff6ec4,#7873f5); color:#fff; }
+.navbar .logo a { font-weight:800; font-size:1.6rem; color:#fff }
+
+.hero { padding:80px 16px; text-align:center; background:linear-gradient(135deg,#ff9a9e,#fad0c4); color:#fff; border-bottom-left-radius:40px; border-bottom-right-radius:40px; }
+.hero h1 { font-size:2.8rem; margin-bottom:16px; text-shadow:2px 2px 4px rgba(0,0,0,0.2); }
+.hero p { font-size:1.2rem; margin-bottom:24px; }
+
+.container { max-width:1100px; margin:40px auto; padding:0 16px }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px }
+
+.card { border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 12px 24px rgba(0,0,0,0.15); }
+.card img { width:100%; height:180px; object-fit:cover; }
+.card-body { padding:16px; display:flex; flex-direction:column }
+.card-body h3 { margin:0 0 8px }
+.desc { flex:1; font-size:0.95rem; }
+.meta { display:flex; justify-content:space-between; align-items:center; margin-top:12px }
+.price { font-weight:700; font-size:1.1rem }
+.buy { background:#fff;padding:10px 16px;border-radius:10px;border:0;color:#111; font-weight:600; cursor:pointer; transition: transform 0.2s; }
+.buy:hover { transform:translateY(-2px); }

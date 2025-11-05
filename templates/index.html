@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyShop — Colorful Dropshipping</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const STRIPE_PUBLISHABLE_KEY="{{ stripe_key }}";
+async function startCheckout(product){
+    if(!product) return alert('Missing product');
+    const res = await fetch('/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(product)});
+    const data = await res.json();
+    if(data.error) return alert(data.error);
+    const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+    stripe.redirectToCheckout({sessionId:data.id});
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const contactForm=document.getElementById("contactForm");
+  if(contactForm){
+    contactForm.onsubmit=async e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(contactForm));
+      const res=await fetch("/contact",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const json=await res.json();
+      alert(json.message);
+      contactForm.reset();
+    }
+  }
+});
+</script>
+</head>
+<body>
+<nav class="navbar"><div class="logo"><a href='/'>MyShop</a></div></nav>
+<header class="hero"><div class="hero-inner"><h1>Shop smart. Shop colorful!</h1><p>Every product shines with style.</p></div></header>
+
+<main class="container">
+  <section class="grid">
+    {% for p in products %}
+    <article class="card" style="background: linear-gradient(135deg, {{ p.gradient_start }}, {{ p.gradient_end }}); color: {{ p.text_color }};">
+      <img src="{{ p.image }}" alt="{{ p.title }}">
+      <div class="card-body">
+        <h3>{{ p.title }}</h3>
+        <p class="desc">{{ p.description }}</p>
+        <div class="meta">
+          <div class="price">${{ '%.2f'|format(p.price) }}</div>
+          <button class="buy" onclick='startCheckout({{ p|tojson }})'>Buy</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+
+<section class="contact" id="contact">
+<h2>Contact</h2>
+<form id="contactForm">
+<input name="name" placeholder="Your name" required>
+<input name="email" placeholder="Your email" required>
+<textarea name="message" placeholder="Your message" required></textarea>
+<button type="submit">Send</button>
+</form>
+</section>
+</body>
+</html>
